@@ -391,6 +391,10 @@ i[lang], em { font-style: italic; }
 .foot-brand { max-width: 24rem; }
 .foot-brand img { width: 176px; height: auto; }
 .foot-brand p { margin-top: 0.85rem; color: var(--on-surface-variant); font-size: 0.95rem; }
+.foot-social { display: flex; align-items: center; gap: 0.25rem; margin-top: 1rem; margin-inline-start: -0.5rem; }
+.foot-social span { font-weight: 600; font-size: 0.9rem; color: var(--on-surface-variant); padding-inline: 0.5rem 0.35rem; }
+.foot-social a { display: inline-flex; width: 2.75rem; height: 2.75rem; align-items: center; justify-content: center; border-radius: 50%; color: var(--on-surface); }
+.foot-social a:hover { background: var(--surface-container); color: var(--primary, #006666); }
 .foot-links { display: flex; flex-wrap: wrap; gap: 0.25rem 0.5rem; margin-inline: -0.75rem; }
 .foot-links a { color: var(--on-surface); text-decoration: none; font-weight: 500; padding: 0.45rem 0.75rem; border-radius: var(--r-pebble); }
 .foot-links a:hover { background: var(--surface-container); }

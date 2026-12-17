@@ -101,7 +101,7 @@ def head(lang, page, t, extra=""):
   <meta property="og:title" content="{attr(og_title)}">
   <meta property="og:description" content="{attr(og_description)}">
   <meta property="og:url" content="{page_url(folder, page)}">
-  <meta property="og:image" content="{ORIGIN}assets/img/og.jpg">
+  <meta property="og:image" content="{ORIGIN}assets/img/og.jpg?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="{attr(t['og_image_alt'])}">
@@ -110,7 +110,7 @@ def head(lang, page, t, extra=""):
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{attr(og_title)}">
   <meta name="twitter:description" content="{attr(og_description)}">
-  <meta name="twitter:image" content="{ORIGIN}assets/img/og.jpg">
+  <meta name="twitter:image" content="{ORIGIN}assets/img/og.jpg?v=2">
 
   <link rel="icon" href="favicons/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="96x96" href="favicons/favicon-96x96.png">

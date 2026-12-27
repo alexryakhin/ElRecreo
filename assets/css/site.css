@@ -642,7 +642,7 @@ i[lang], em { font-style: italic; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 .ready {
-  display: inline-block; vertical-align: middle; margin-left: 0.35rem;
+  display: inline-block; vertical-align: middle;
   font: 700 0.7rem/1 var(--font-head); letter-spacing: 0.04em; text-transform: uppercase;
   background: var(--sun); color: var(--on-sun); padding: 0.35rem 0.55rem; border-radius: var(--r-pebble);
 }

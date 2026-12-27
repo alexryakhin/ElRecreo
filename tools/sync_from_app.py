@@ -27,9 +27,10 @@ AUDIO = os.path.join(SITE, "assets", "audio")
 ICON_TOP, ICON_BOTTOM = "12827E", "004D4C"
 ICON_LAYERS = ["sun", "gourd", "virola", "bombilla"]
 
-CAST = ["sofi", "ruben", "marta", "lucho", "caro"]  # Mili has no portrait yet: the page shows her initial
+CAST = ["sofi", "ruben", "marta", "lucho", "caro", "mili"]
 
 # Lines played on the site: published name -> (speaker role, exact text in Audio/manifest.json).
+# lucho-hermanos.m4a ("Y vos, ¿tenés hermanos?") stays as it is: the app now says the learner's name in that line.
 LINES = {
     "sofi-hola": ("sofi", "¡Hola! Soy Sofi, del cuarto be. ¿Cómo te llamás?"),
     "sofi-llamas": ("sofi", "¡Hola! ¿Cómo te llamás?"),
@@ -38,7 +39,6 @@ LINES = {
     "marta-familia": ("marta", "Tomá, es de dulce de leche. ¡Ya sos de la familia!"),
     "lucho-cancha": ("lucho", "¡Genial! En la cancha aprendés todo… ¡las malas palabras también!"),
     "lucho-donde": ("lucho", "Che, ¿y vos de dónde sos?"),
-    "lucho-hermanos": ("lucho", "Y vos, ¿tenés hermanos?"),
     "caro-laburo": ("caro", "¡Primer día de laburo! ¿Querés un café?"),
     "scene-1": ("ruben", "Sofi, son las cuatro de la tarde. ¿Te levantás ahora?"),
     "scene-2": ("sofi", "¡No, Rubén! Me levanto a la una. Desayuno, me ducho… ¡y ahora, la merienda!"),
@@ -106,7 +106,7 @@ def share_image(icon):
     d.text((72, 336), "Spanish the way", font=font(46), fill=ink)
     d.text((72, 392), "Buenos Aires speaks it.", font=font(46), fill=ink)
     d.text((72, 478), "15-minute lessons · vos · porteño life", font=font(28, bold=False), fill=brown)
-    d.text((72, 528), "Coming soon to iPhone, iPad and Mac", font=font(28, bold=False), fill=ink)
+    d.text((72, 528), "On the App Store and Google Play", font=font(28, bold=False), fill=ink)
     im.save(os.path.join(IMG, "og.jpg"), "JPEG", quality=84, optimize=True, progressive=True)
 
 

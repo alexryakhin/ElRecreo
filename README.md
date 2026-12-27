@@ -1,7 +1,7 @@
 # El Recreo — website
 
 Marketing site for El Recreo, the app for learning Rioplatense (Buenos Aires) Spanish in 15-minute
-lessons on iPhone, iPad and Mac. The iOS app is on the App Store (id6761676545); the Mac version is announced as "coming soon".
+lessons on iPhone, iPad and Mac. The iOS app is on the App Store (id6761676545); it also runs on Apple silicon Macs. The Android app is on Google Play.
 Nothing is sold here. Static HTML served by GitHub Pages, planned at
 https://alexriakhin.com/ElRecreo/. This repository is the `ElRecreoWebsite` submodule of the app
 repository.
@@ -101,13 +101,6 @@ git commit -m "Add website submodule"
 Afterwards: commit and push here first, then commit the updated submodule pointer in the app repo
 (`git add ElRecreoWebsite && git commit`).
 
-## When the Mac app launches
-
-- Change the "Mac coming soon" wording (meta descriptions, closing section and each page's footer line) and add
-  `macOS` back to `operatingSystem` in the JSON-LD in `index.html`.
-- The App Store links (`https://apps.apple.com/app/id6761676545`) already cover every platform.
-
-
 ## Languages
 
 English at the site root, and Русский, Português (Brasil), Français and Deutsch under `/ru/`, `/pt-br/`,
@@ -139,8 +132,9 @@ and use it for both (`:root:lang(ru)` in `site.css`).
 
 ## Facts on the page
 
-The site makes no claims about users, ratings or reviews — there are none yet. The privacy page
-describes the app as specified for launch: no account, no third-party analytics or ads, progress on
-device + the user's iCloud (CloudKit private database), optional microphone/speech recognition for
-speaking exercises, on-device text-to-speech. Re-check it against the shipping app before release,
+The site makes no claims about users, ratings or reviews. The privacy page describes the shipping
+app: no account, no third-party analytics or ads, progress on device + the user's iCloud (CloudKit
+private database), optional microphone/speech recognition for speaking exercises, on-device
+text-to-speech, and linked devices (RevenueCat and our linking server). Re-check it against the app
+before each release, along with the level, unit and lesson counts (`path_text`, `faq_beginner_a`),
 and update "Last updated" when it changes.

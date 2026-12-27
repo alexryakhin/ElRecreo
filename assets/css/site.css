@@ -355,7 +355,8 @@ i[lang], em { font-style: italic; }
 .level:nth-child(4) .lv, .level:nth-child(5) .lv { background: var(--secondary-fixed); color: #4A2600; }
 .level:nth-child(3) .lv { background: var(--sun); color: var(--on-sun); }
 .level h3 { margin-top: 1rem; font-size: 1.2rem; font-weight: 800; display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
-:root:lang(ru) .level h3 { font-size: 1.05rem; }
+:root:lang(ru) .level h3 { font-size: 0.9rem; }
+@media (max-width: 72rem) { :root:lang(ru) .level h3 { font-size: 1.2rem; } }
 .level p { margin-top: 0.4rem; font-size: 0.95rem; color: var(--on-surface-variant); }
 
 /* ---------- Privacy (teal band) ---------- */
@@ -404,6 +405,7 @@ i[lang], em { font-style: italic; }
 /* ---------- Inner pages (privacy, terms, support, 404) ---------- */
 .page-head { padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(1.5rem, 3vw, 2.5rem); }
 .page-head h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 800; }
+@media (max-width: 27rem) { .page-head h1 { font-size: 7.4vw; } }
 .page-head .meta { margin-top: 0.85rem; color: var(--on-surface-variant); }
 .prose-wrap { padding-bottom: clamp(3rem, 8vw, 6rem); }
 .prose {

@@ -16,6 +16,7 @@ dependencies) in English, Russian, Brazilian Portuguese, French and German — s
 | `src/index.html` → `index.html` | Landing page template: hero (playable speech bubbles), a try-it step, the story and cast with voice samples, the Sofi vs. Rubén scene, why Rioplatense, banda sonora, A1–C1 path, privacy promises |
 | `src/support.html` → `support.html` | FAQ and contact (`<details>` accordions, no JavaScript) |
 | `i18n/legal/<lang>/privacy.html`, `terms.html` → `privacy.html`, `terms.html` | Legal page bodies — keep the output paths stable, the App Store listing links to them |
+| `i18n/guide/<lang>.html` → `moving-to-argentina-uruguay.html` | Guide for people moving to Argentina or Uruguay |
 | `i18n/<lang>.json` | Every string of the home and support pages, page titles and descriptions, header and footer |
 | `tools/build_pages.py` | Writes all pages for every language, the header (with the language menu) and footer, hreflang tags and `sitemap.xml` |
 | `ru/`, `pt-br/`, `fr/`, `de/` | The generated pages in each language |

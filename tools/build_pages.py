@@ -7,8 +7,8 @@ i18n/legal/<lang>/<page>.html. Edit those, never the generated HTML.
 
     python3 tools/build_pages.py
 
-Writes index.html, support.html, privacy.html and terms.html for English at the site root, the same
-four pages under /<folder>/ for every other language, and sitemap.xml.
+Writes index.html, support.html, privacy.html, terms.html and the moving guide (body in
+i18n/guide/<lang>.html) for English at the site root, the same pages under /<folder>/ for every other language, and sitemap.xml.
 
 Slots in src/*.html:
     {{key}}        the string, as HTML (strings may contain <span lang="es">…</span> and links)
@@ -40,7 +40,8 @@ LANGS = [
 # Plus Jakarta Sans and Be Vietnam Pro have no Cyrillic; Russian pages use Manrope (site.css, :lang(ru)).
 CYRILLIC_FONT = ('  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800'
                  '&subset=cyrillic&display=swap" rel="stylesheet">\n')
-PAGES = {"index": "", "support": "support.html", "privacy": "privacy.html", "terms": "terms.html"}
+PAGES = {"index": "", "support": "support.html", "privacy": "privacy.html", "terms": "terms.html",
+         "guide": "moving-to-argentina-uruguay.html"}
 
 SAY = ('<svg class="say-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/>'
        '<path class="wave wave-1" d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path class="wave wave-2" d="M18.3 6.6a7.6 7.6 0 0 1 0 10.8"/></svg>')
@@ -209,6 +210,7 @@ def footer(page, t):
         {social_links(t)}
       </div>
       <nav class="foot-links" aria-label="{attr(t['foot_label'])}">
+        {link('guide', t['foot_guide'])}
         {link('support', t['foot_support'])}
         {link('privacy', t['foot_privacy'])}
         {link('terms', t['foot_terms'])}
@@ -229,9 +231,23 @@ def home_extra(lang, t):
     ld = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "El Recreo",
           "operatingSystem": "iOS, iPadOS, macOS, Android", "applicationCategory": "EducationalApplication",
           "inLanguage": lang[1], "description": t["ld_description"], "url": page_url(lang[2], "index"),
-          "downloadUrl": [APP_STORE, GOOGLE_PLAY], "sameAs": [url for _, url, _ in SOCIAL]}
+          "downloadUrl": [APP_STORE, GOOGLE_PLAY], "installUrl": APP_STORE,
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": t["free_note"]},
+          "author": {"@type": "Person", "name": "Aleksandr Riakhin", "url": "https://alexriakhin.com/"}, "sameAs": [url for _, url, _ in SOCIAL]}
     return f"""  <link rel="preload" as="image" href="assets/img/hero-obelisco.jpg">
   <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+"""
+
+
+def support_extra(t):
+    """The FAQ as structured data, from the same strings as the page."""
+    def plain(text):
+        return html.unescape(re.sub(r"<[^>]+>", "", text)).strip()
+    keys = re.findall(r"\{\{(faq_\w+)_q\}\}", (SRC / "support.html").read_text())
+    ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": plain(t[f"{k}_q"]),
+         "acceptedAnswer": {"@type": "Answer", "text": plain(t[f"{k}_a"])}} for k in keys]}
+    return f"""  <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 """
 
 
@@ -245,12 +261,15 @@ def relocate(page_html, lang):
 def build(lang, page, t):
     if page in ("index", "support"):
         body = fill((SRC / f"{page}.html").read_text(), t, f"{lang[0]}/{page}")
+    elif page == "guide":
+        body = (I18N / "guide" / f"{lang[0]}.html").read_text().rstrip("\n")
+        body = f'  <main id="main">\n{body}\n  </main>\n'
     else:
         body = (I18N / "legal" / lang[0] / f"{page}.html").read_text().rstrip("\n")
         if lang[0] != "en":  # the translation is a courtesy; say which text counts
             body = body.replace("</p>\n    </div>", f"</p>\n      <p class=\"meta legal-note\">{t['legal_note']}</p>\n    </div>", 1)
         body = f'  <main id="main">\n{body}\n  </main>\n'
-    extra = home_extra(lang, t) if page == "index" else ""
+    extra = home_extra(lang, t) if page == "index" else support_extra(t) if page == "support" else ""
     return relocate(head(lang, page, t, extra) + header(lang, page, t) + "\n" + body + footer(page, t), lang)
 
 
